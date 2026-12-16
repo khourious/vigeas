@@ -21,25 +21,24 @@ sudo apt-get install -y \
   zlib1g-dev \
   xz-utils
 
-if ! grep -q 'vigeas' ~/.[bz]shrc; then
-    echo "export PATH=$HOME/vigeas/scripts:$PATH" >> ~/.[bz]shrc
-fi
+for rc in ~/.bashrc ~/.zshrc; do
+    [ -f "$rc" ] || continue
+    grep -q 'vigeas' "$rc" || \
+        echo "export PATH=$HOME/vigeas/scripts:$PATH" >> "$rc"
+done
 
-if [[ -n "$MAMBA_EXE" ]]; then
-    if [[ "$MAMBA_EXE" == *"micromamba"* ]]; then
-        eval "$("$MAMBA_EXE" shell hook -s posix)"
-        ENV_MANAGER=micromamba
-    else
-        ENV_MANAGER=mamba
-    fi
-elif [[ -n "$CONDA_EXE" ]]; then
+if command -v micromamba &> /dev/null; then
+    ENV_MANAGER=micromamba
+elif command -v mamba &> /dev/null; then
+    ENV_MANAGER=mamba
+elif command -v conda &> /dev/null; then
     ENV_MANAGER=conda
 else
     export BIN_FOLDER="$HOME/micromamba/bin"
     export INIT_YES="Y"
     export CONDA_FORGE_YES="Y"
     export PREFIX_LOCATION="$HOME/micromamba"
-    ${SHELL} <(curl -L micro.mamba.pm/install.sh) <<EOF
+    bash <(curl -L micro.mamba.pm/install.sh) <<EOF
 $BIN_FOLDER
 $INIT_YES
 $CONDA_FORGE_YES
@@ -115,4 +114,4 @@ else
     python3 download_model.py --dorado
     ln -s "$HOME/micromamba/envs/vigeas-ont/bin/models/"* "$HOME/rerio/clair3_models/"
 fi
-echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.[bz]shrc
+echo "export PATH=$HOME/.local/bin:$PATH" >> "$rc"
