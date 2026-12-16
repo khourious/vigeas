@@ -10,7 +10,7 @@ This repository contains scripts and files to run the bioinformatic analysis of 
 git clone --recursive https://github.com/khourious/vigeas.git
 cd vigeas
 chmod -R +x INSTALL_Unix scripts
-bash INSTALL_Unix
+bash -i INSTALL_Unix
 ```
 
 ### macOS
@@ -19,7 +19,7 @@ bash INSTALL_Unix
 git clone --recursive https://github.com/khourious/vigeas.git
 cd vigeas
 chmod -R +x INSTALL_macOS
-bash INSTALL_macOS
+bash -i INSTALL_macOS
 ```
 
 ```sh

@@ -45,6 +45,8 @@ $CONDA_FORGE_YES
 $PREFIX_LOCATION
 EOF
     export PATH=$HOME/micromamba/bin:$PATH
+    export MAMBA_ROOT_PREFIX="$HOME/micromamba"
+    echo 'alias mm="micromamba"' >> "$rc"
     ENV_MANAGER=micromamba
 fi
 
@@ -104,7 +106,6 @@ if [ ! -d "rerio" ]; then
     cd rerio || exit
     python3 download_model.py --clair3
     python3 download_model.py --dorado
-    ln -s "$HOME/micromamba/envs/vigeas-ont/bin/models/"* "$HOME/rerio/clair3_models/"
 else
     cd
     rm -rf ~/rerio
@@ -112,6 +113,5 @@ else
     cd rerio || exit
     python3 download_model.py --clair3
     python3 download_model.py --dorado
-    ln -s "$HOME/micromamba/envs/vigeas-ont/bin/models/"* "$HOME/rerio/clair3_models/"
 fi
 echo "export PATH=$HOME/.local/bin:$PATH" >> "$rc"

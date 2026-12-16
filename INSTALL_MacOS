@@ -20,13 +20,12 @@ brew install \
   zlib \
   zstd
 
-if ! grep -q 'vigeas' ~/.[bz]shrc; then
-    echo "export PATH=$HOME/vigeas/scripts:$PATH" >> ~/.[bz]shrc
-	echo "alias vigeas="/opt/homebrew/bin/bash $HOME/scripts/vigeas"" >> ~/.[bz]shrc
+if ! grep -q 'vigeas' ~/.zshrc; then
+    echo "export PATH=$HOME/vigeas/scripts:$PATH" >> ~/.zshrc
+    echo "alias vigeas="/opt/homebrew/bin/bash $HOME/scripts/vigeas"" >> ~/.zshrc
 fi
 
 if command -v micromamba &> /dev/null; then
-    eval "$(micromamba shell hook --shell zsh)"
     ENV_MANAGER=micromamba
 elif command -v mamba &> /dev/null; then
     ENV_MANAGER=mamba
@@ -94,7 +93,6 @@ if [ ! -d "rerio" ]; then
     cd rerio || exit
     python3 download_model.py --clair3
     python3 download_model.py --dorado
-    ln -s "$HOME/micromamba/envs/vigeas-ont/bin/models/"* "$HOME/rerio/clair3_models/"
 else
     cd
     rm -rf ~/rerio
@@ -102,6 +100,5 @@ else
     cd rerio || exit
     python3 download_model.py --clair3
     python3 download_model.py --dorado
-    ln -s "$HOME/micromamba/envs/vigeas-ont/bin/models/"* "$HOME/rerio/clair3_models/"
 fi
-echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.[bz]shrc
+echo "export PATH=$HOME/.local/bin:$PATH" >> ~/.zshrc
